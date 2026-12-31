@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikram Mazarbhuyan | AI, Editing, Network and Server</title>
+<style>
+:root{--bg:#0e1440;--card:#19215c;--text:#f3f5ff;--soft:#b9c0ee;--cyan:#4de1ff;--sun:#ffc857}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:11pt/1.65 'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+section,header{max-width:1040px;margin:auto;padding:64px 20px}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.08}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);margin-bottom:24px}
+p{color:var(--soft);max-width:60ch}
+a{color:var(--cyan)}
+.hero{display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center;justify-content:space-between}
+.hero>div:first-child{flex:1 1 380px}
+.hero p{margin:18px 0 28px}
+.btn{display:inline-block;background:var(--sun);color:#1b1500;font-weight:800;padding:14px 30px;border-radius:40px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-4px)}
+.photo{position:relative;width:270px;height:270px;margin:auto}
+.photo img,.photo span{position:absolute;inset:18px;width:234px;height:234px;border-radius:50%;object-fit:cover;background:var(--card);display:grid;place-items:center;font-size:4rem;font-weight:800}
+.photo::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px dashed var(--cyan);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.strip{overflow:hidden;background:var(--card);padding:18px 0;white-space:nowrap}
+.strip div{display:inline-block;animation:move 22s linear infinite;font-weight:600}
+.strip b{margin:0 24px}
+@keyframes move{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:24px;transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.work{text-decoration:none;color:var(--text);min-height:150px;display:flex;align-items:flex-end;background:linear-gradient(140deg,#2b3aa8,#19215c)}
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.slider .card{flex:0 0 min(320px,85%);scroll-snap-align:start}
+details{background:var(--card);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+.js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.js .reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:40px 20px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ch{display:block;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);color:var(--text);text-decoration:none;transition:transform .2s}
+.ch:hover{transform:translateX(6px);color:var(--cyan)}
+.ch img{width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
+/* colourful theme */
+:root{--bg:#fbf9ff;--card:#fff;--text:#1d1840;--soft:#544f75;--cyan:#6a35ff;--sun:#ffb629}
+body{background:radial-gradient(circle at 0 0,#ffd9ec,transparent 40%),radial-gradient(circle at 100% 15%,#d3ecff,transparent 40%),radial-gradient(circle at 20% 80%,#fff0c2,transparent 40%),var(--bg)}
+h1,h2{background:linear-gradient(90deg,#6a35ff,#e8338a,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:linear-gradient(90deg,#ffb629,#ff5f8f);box-shadow:0 10px 24px #ff5f8f55}
+.strip{background:linear-gradient(90deg,#6a35ff,#e8338a,#ff7a1a);color:#fff}
+.photo::before{border:0;background:conic-gradient(#6a35ff,#e8338a,#ffb629,#22c7c0,#6a35ff);animation-duration:6s}
+.card,details{box-shadow:0 10px 30px #5a3cc822}
+.grid .card:nth-child(4n+1){background:#f0eaff}
+.grid .card:nth-child(4n+2){background:#ffe9f3}
+.grid .card:nth-child(4n+3){background:#fff3d6}
+.grid .card:nth-child(4n+4){background:#e0f8f5}
+.ch{background:#fff}
+.grid .card.work{background:linear-gradient(135deg,#6a35ff,#e8338a);color:#fff}
+.ch img.thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 10px}
+.cm{display:flex;gap:14px;margin-bottom:14px}
+.cm>span{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.cm>div{background:var(--card);padding:12px 18px;border-radius:4px 18px 18px 18px;box-shadow:0 8px 24px #5a3cc822}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <h1>Ikram Mazarbhuyan</h1>
+    <p>I work across AI tools, video editing, networks and servers. I also run channels on YouTube, Instagram and Facebook.</p>
+    <a class="btn" href="#channels">See my channels</a>
+  </div>
+  <div class="photo">
+    <!-- PHOTO: apni photo ka naam photo.jpg rakh kar isi folder mein upload karein -->
+    <span>IM</span>
+    <img src="photo.jpg" alt="Ikram Mazarbhuyan" onerror="this.remove()">
+  </div>
+</header>
+
+<div class="strip"><div id="tools"><b><i class="fa-solid fa-palette" aria-hidden="true" style="margin-right:8px"></i>Canva</b><b><i class="fa-solid fa-film" aria-hidden="true" style="margin-right:8px"></i>DaVinci Resolve</b><b><i class="fa-solid fa-scissors" aria-hidden="true" style="margin-right:8px"></i>CapCut</b><b><i class="fa-solid fa-robot" aria-hidden="true" style="margin-right:8px"></i>Claude</b><b><i class="fa-solid fa-code" aria-hidden="true" style="margin-right:8px"></i>Copilot</b><b><i class="fa-solid fa-comments" aria-hidden="true" style="margin-right:8px"></i>ChatGPT</b><b><i class="fa-solid fa-server" aria-hidden="true" style="margin-right:8px"></i>System administration</b><b><i class="fa-solid fa-network-wired" aria-hidden="true" style="margin-right:8px"></i>Network administration</b></div></div>
+
+<section class="reveal" id="channels">
+  <h2>My channels</h2>
+  <div class="grid">
+    <div class="card" style="border-top:6px solid #ff4e4e">
+      <h3><i class="fa-brands fa-youtube" style="color:#ff4e4e;margin-right:10px" aria-hidden="true"></i>YouTube</h3>
+      <!-- YOUTUBE: href="#" mein link, aur naam badlein. Naya channel = ek line copy -->
+      <a class="ch" href="https://www.youtube.com/@IkramMazarbhuyan" target="_blank" rel="noopener"><img src="IkramMazarbhuyan.jpg" alt="" onerror="this.remove()">@IkramMazarbhuyan</a>
+      <a class="ch" href="https://www.youtube.com/@TheIkramSpace" target="_blank" rel="noopener"><img src="TheIkramSpace.jpg" alt="" onerror="this.remove()">@TheIkramSpace</a>
+      <a class="ch" href="https://www.youtube.com/@InsideWildEarth" target="_blank" rel="noopener"><img src="InsideWildEarth.jpg" alt="" onerror="this.remove()">@InsideWildEarth</a>
+      <a class="ch" href="https://www.youtube.com/@IkramKidsSpace" target="_blank" rel="noopener"><img src="IkramKidsSpace.jpg" alt="" onerror="this.remove()">@IkramKidsSpace</a>
+      <a class="ch" href="https://www.youtube.com/@ISRDiaries" target="_blank" rel="noopener"><img src="ISRDiaries.jpg" alt="" onerror="this.remove()">@ISRDiaries</a>
+      <a class="ch" href="https://www.youtube.com/@AICreatorISR" target="_blank" rel="noopener"><img src="AICreatorISR.jpg" alt="" onerror="this.remove()">@AICreatorISR</a>
+    </div>
+    <div class="card" style="border-top:6px solid #e56bd0">
+      <h3><i class="fa-brands fa-instagram" style="color:#e56bd0;margin-right:10px" aria-hidden="true"></i>Instagram</h3>
+      <!-- INSTAGRAM: href="#" mein link, aur naam badlein. Naya channel = ek line copy -->
+      <a class="ch" href="https://www.instagram.com/IkramMazarbhuyan" target="_blank" rel="noopener"><img src="IkramMazarbhuyan.jpg" alt="" onerror="this.remove()">@IkramMazarbhuyan</a>
+      <a class="ch" href="https://www.instagram.com/TheIkramSpace" target="_blank" rel="noopener"><img src="TheIkramSpace.jpg" alt="" onerror="this.remove()">@TheIkramSpace</a>
+      <a class="ch" href="https://www.instagram.com/InsideWildEarth" target="_blank" rel="noopener"><img src="InsideWildEarth.jpg" alt="" onerror="this.remove()">@InsideWildEarth</a>
+      <a class="ch" href="https://www.instagram.com/IkramKidsSpace" target="_blank" rel="noopener"><img src="IkramKidsSpace.jpg" alt="" onerror="this.remove()">@IkramKidsSpace</a>
+      <a class="ch" href="https://www.instagram.com/ISRDiaries" target="_blank" rel="noopener"><img src="ISRDiaries.jpg" alt="" onerror="this.remove()">@ISRDiaries</a>
+      <a class="ch" href="https://www.instagram.com/AICreatorISR" target="_blank" rel="noopener"><img src="AICreatorISR.jpg" alt="" onerror="this.remove()">@AICreatorISR</a>
+    </div>
+    <div class="card" style="border-top:6px solid #4d8dff">
+      <h3><i class="fa-brands fa-facebook" style="color:#4d8dff;margin-right:10px" aria-hidden="true"></i>Facebook</h3>
+      <!-- FACEBOOK: href="#" mein link, aur naam badlein. Naya channel = ek line copy -->
+      <a class="ch" href="https://www.facebook.com/IkramMazarbhuyan" target="_blank" rel="noopener"><img src="IkramMazarbhuyan.jpg" alt="" onerror="this.remove()">@IkramMazarbhuyan</a>
+      <a class="ch" href="https://www.facebook.com/TheIkramSpace" target="_blank" rel="noopener"><img src="TheIkramSpace.jpg" alt="" onerror="this.remove()">@TheIkramSpace</a>
+      <a class="ch" href="https://www.facebook.com/InsideWildEarth" target="_blank" rel="noopener"><img src="InsideWildEarth.jpg" alt="" onerror="this.remove()">@InsideWildEarth</a>
+      <a class="ch" href="https://www.facebook.com/IkramKidsSpace" target="_blank" rel="noopener"><img src="IkramKidsSpace.jpg" alt="" onerror="this.remove()">@IkramKidsSpace</a>
+      <a class="ch" href="https://www.facebook.com/ISRDiaries" target="_blank" rel="noopener"><img src="ISRDiaries.jpg" alt="" onerror="this.remove()">@ISRDiaries</a>
+      <a class="ch" href="https://www.facebook.com/AICreatorISR" target="_blank" rel="noopener"><img src="AICreatorISR.jpg" alt="" onerror="this.remove()">@AICreatorISR</a>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>What I do</h2>
+  <div class="grid">
+    <div class="card"><h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" style="display:block;font-size:2rem;margin-bottom:10px;color:#6a35ff"></i>AI tools</h3><p>Using Claude, ChatGPT and Copilot to get work done faster.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-clapperboard" aria-hidden="true" style="display:block;font-size:2rem;margin-bottom:10px;color:#6a35ff"></i>Video and design</h3><p>Editing in DaVinci Resolve and CapCut, design in Canva.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-server" aria-hidden="true" style="display:block;font-size:2rem;margin-bottom:10px;color:#6a35ff"></i>System administration</h3><p>Setting up and looking after computers and servers.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-network-wired" aria-hidden="true" style="display:block;font-size:2rem;margin-bottom:10px;color:#6a35ff"></i>Network administration</h3><p>Setting up networks and fixing connection problems.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Best videos</h2>
+  <div class="grid">
+    <div class="card" style="border-top:6px solid #ff4e4e">
+      <h3><i class="fa-brands fa-youtube" aria-hidden="true" style="color:#ff4e4e;margin-right:10px"></i>YouTube</h3>
+      <!-- BEST YOUTUBE: href="#" mein video link aur title badlein -->
+      <a class="ch" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#ff4e4e"></i>Best video 1: title</a>
+      <a class="ch" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#ff4e4e"></i>Best video 2: title</a>
+      <a class="ch" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#ff4e4e"></i>Best video 3: title</a>
+    </div>
+    <div class="card" style="border-top:6px solid #e56bd0">
+      <h3><i class="fa-brands fa-instagram" aria-hidden="true" style="color:#e56bd0;margin-right:10px"></i>Instagram</h3>
+      <!-- BEST INSTAGRAM: href="#" mein video link aur title badlein -->
+      <a class="ch" href="#" target="_blank" rel="noopener"><img class="thumb" src="insta1.jpg" alt="" onerror="this.remove()"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#e56bd0"></i>Best video 1: title</a>
+      <a class="ch" href="#" target="_blank" rel="noopener"><img class="thumb" src="insta2.jpg" alt="" onerror="this.remove()"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#e56bd0"></i>Best video 2: title</a>
+      <a class="ch" href="#" target="_blank" rel="noopener"><img class="thumb" src="insta3.jpg" alt="" onerror="this.remove()"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#e56bd0"></i>Best video 3: title</a>
+    </div>
+    <div class="card" style="border-top:6px solid #4d8dff">
+      <h3><i class="fa-brands fa-facebook" aria-hidden="true" style="color:#4d8dff;margin-right:10px"></i>Facebook</h3>
+      <!-- BEST FACEBOOK: href="#" mein video link aur title badlein -->
+      <a class="ch" href="#" target="_blank" rel="noopener"><img class="thumb" src="fb1.jpg" alt="" onerror="this.remove()"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#4d8dff"></i>Best video 1: title</a>
+      <a class="ch" href="#" target="_blank" rel="noopener"><img class="thumb" src="fb2.jpg" alt="" onerror="this.remove()"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#4d8dff"></i>Best video 2: title</a>
+      <a class="ch" href="#" target="_blank" rel="noopener"><img class="thumb" src="fb3.jpg" alt="" onerror="this.remove()"><i class="fa-solid fa-play" aria-hidden="true" style="margin-right:10px;color:#4d8dff"></i>Best video 3: title</a>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>From my inbox</h2>
+  <p style="margin-bottom:16px">Lines from emails people have sent me.</p>
+  <div class="cm"><span style="background:#6a35ff">M</span><div><b>Muhammad</b><p>“I love your AI visual storytelling and relatable family stories on Instagram—your pacing, emotional warmth, and high-retention visual hooks really stand out!”</p></div></div>
+  <div class="cm"><span style="background:#e8338a">E</span><div><b>Emily</b><p>“The baby crying the second you try to turn off the light made me laugh, because my little boy does exactly the same thing.”</p></div></div>
+</section>
+
+<section class="reveal" id="contact">
+  <h2>Get in touch</h2>
+  <p style="margin-bottom:24px">You can reach me by email.</p>
+  <!-- EMAIL: apna email yahan likhein -->
+  <a class="btn" href="mailto:theikramspace@gmail.com">Email me</a>
+  <p style="margin-top:24px"><a href="https://github.com/theikramspace">GitHub</a></p>
+</section>
+
+<footer>© Ikram Mazarbhuyan</footer>
+
+<script>
+const t=document.getElementById('tools');t.innerHTML+=t.innerHTML;
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(s=>o.observe(s));
+}
+// YouTube link se thumbnail apne aap
+document.querySelectorAll('a.ch').forEach(a=>{
+  const m=a.href.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{11})/);
+  if(!m)return;
+  const i=new Image();i.className='thumb';i.alt='';
+  i.src='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg';
+  a.prepend(i);
+});
+</script>
+</body>
+</html>
